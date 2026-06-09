@@ -1,0 +1,6 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#0d2b00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M32 8 C 28 8 26 10 26 12 C 26 14 28 16 32 16 L32 18" />
+  <path d="M14 28 L32 18 L50 28 L44 32 L42 52 L22 52 L20 32 Z" fill="#d8f0d0"/>
+  <circle cx="32" cy="42" r="6" fill="#fff"/>
+  <text x="32" y="46" font-family="Arial" font-size="9" font-weight="bold" text-anchor="middle" stroke="none" fill="#0d2b00">DC</text>
+</svg>

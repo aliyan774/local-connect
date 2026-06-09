@@ -1,0 +1,68 @@
+<ion-header class="custom-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Request Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="loading" class="details-card"><p>Loading…</p></div>
+  <div *ngIf="!loading && errorMsg" class="details-card"><p>{{ errorMsg }}</p></div>
+
+  <ng-container *ngIf="requestDetails">
+    <div class="details-card">
+      <h2 class="card-title">{{ requestDetails.serviceName }}</h2>
+      <div class="details-row">
+        <div class="details-column">
+          <div class="label">Booking ID</div>
+          <div class="value">{{ requestDetails.bookingId }}</div>
+        </div>
+        <div class="details-column">
+          <div class="label">Status</div>
+          <div class="value">{{ requestDetails.status }}</div>
+        </div>
+      </div>
+      <div class="details-row">
+        <div class="details-column">
+          <div class="label">Location</div>
+          <div class="value">{{ requestDetails.location }}</div>
+        </div>
+        <div class="details-column">
+          <div class="label">Date &amp; Time</div>
+          <div class="value">{{ requestDetails.dateTime }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="details-card">
+      <h2 class="card-title">Payment Details</h2>
+      <div class="details-row">
+        <div class="details-column">
+          <div class="label">Service Cost</div>
+          <div class="value">{{ requestDetails.serviceCost }}</div>
+        </div>
+        <div class="details-column">
+          <div class="label">Tax</div>
+          <div class="value">{{ requestDetails.tax }}</div>
+        </div>
+      </div>
+      <div class="details-row">
+        <div class="details-column">
+          <div class="label">Total</div>
+          <div class="value">{{ requestDetails.total }}</div>
+        </div>
+        <div class="details-column">
+          <div class="label">Payment Method</div>
+          <div class="value">{{ requestDetails.paymentMethod }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="details-card" *ngIf="requestDetails.instructions">
+      <h2 class="card-title">Additional Instructions</h2>
+      <p>{{ requestDetails.instructions }}</p>
+    </div>
+  </ng-container>
+</ion-content>

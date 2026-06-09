@@ -1,0 +1,108 @@
+<div class="chats-page">
+  <h2 class="section-title">Support Chats</h2>
+
+  <div class="chat-shell">
+    <aside class="convo-list">
+      <div *ngIf="loadingList" class="empty">Loading…</div>
+      <div *ngIf="!loadingList && !conversations.length" class="empty">No conversations yet.</div>
+
+      <button
+        *ngFor="let c of conversations"
+        class="convo-item"
+        [class.active]="selectedUserId === c.userId"
+        (click)="select(c)">
+        <div class="convo-top">
+          <span class="convo-name">{{ conversationLabel(c) }}</span>
+          <span *ngIf="c.unread" class="convo-badge">{{ c.unread }}</span>
+        </div>
+        <div class="convo-preview">
+          <span *ngIf="c.lastFromAdmin" class="you-prefix">You: </span>
+          <span *ngIf="c.lastType === 'audio'">🎤 Audio message</span>
+          <span *ngIf="c.lastType !== 'audio'">{{ c.lastMessage }}</span>
+        </div>
+        <div class="convo-time">{{ formatTime(c.lastTimestamp) }}</div>
+      </button>
+    </aside>
+
+    <section class="thread" *ngIf="selectedUserId">
+      <header class="thread-header">
+        <h3>{{ selectedConvo ? conversationLabel(selectedConvo) : 'Loading…' }}</h3>
+        <p *ngIf="selectedConvo?.user?.email" class="thread-sub">{{ selectedConvo?.user?.email }}</p>
+      </header>
+
+      <div class="messages">
+        <div *ngIf="loadingThread" class="empty">Loading messages…</div>
+        <div *ngIf="!loadingThread && !messages.length" class="empty">No messages in this conversation.</div>
+
+        <div *ngFor="let m of messages"
+             class="message"
+             [class.from-admin]="m.fromAdmin"
+             [class.from-user]="!m.fromAdmin">
+          <div class="bubble" [class.no-padding]="m.type === 'image'">
+            <ng-container *ngIf="m.type === 'text'">{{ m.text }}</ng-container>
+
+            <ng-container *ngIf="m.type === 'audio'">
+              <audio *ngIf="m.attachment?.dataUrl" controls preload="metadata" [src]="m.attachment?.dataUrl"></audio>
+              <span *ngIf="!m.attachment?.dataUrl">🎤 Voice ({{ m.audioLength || '-' }})</span>
+            </ng-container>
+
+            <ng-container *ngIf="m.type === 'image' && m.attachment">
+              <a [href]="m.attachment.dataUrl" target="_blank">
+                <img class="msg-image" [src]="m.attachment.dataUrl" [alt]="m.attachment.name || 'image'" />
+              </a>
+              <div *ngIf="m.text" class="msg-caption">{{ m.text }}</div>
+            </ng-container>
+
+            <ng-container *ngIf="m.type === 'file' && m.attachment">
+              <a class="file-link" [href]="m.attachment.dataUrl" [download]="m.attachment.name">
+                📎 {{ m.attachment.name || 'file' }} <span class="file-size">({{ formatBytes(m.attachment.size) }})</span>
+              </a>
+              <div *ngIf="m.text" class="msg-caption">{{ m.text }}</div>
+            </ng-container>
+          </div>
+          <div class="meta">
+            <span class="who">{{ m.fromAdmin ? 'You' : 'Customer' }}</span>
+            <span class="time">{{ formatTime(m.timestamp) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="recording" class="recording-bar">
+        <span class="rec-dot"></span>
+        <span class="rec-label">Recording…</span>
+        <span class="rec-time">{{ recordingSeconds }}s</span>
+        <button class="rec-btn rec-cancel" (click)="cancelRecording()">Cancel</button>
+        <button class="rec-btn rec-stop" (click)="stopRecording()">Send</button>
+      </div>
+
+      <div *ngIf="pendingAttachment && !recording" class="attachment-preview">
+        <img *ngIf="pendingAttachment.kind === 'image'" [src]="pendingAttachment.dataUrl" alt="preview" />
+        <div *ngIf="pendingAttachment.kind === 'file'" class="file-preview">
+          <span>📎 {{ pendingAttachment.name }}</span>
+          <span class="prev-size">{{ formatBytes(pendingAttachment.size) }}</span>
+        </div>
+        <button class="remove-attach" (click)="clearPendingAttachment()">×</button>
+      </div>
+
+      <form *ngIf="!recording" class="reply-form" (submit)="$event.preventDefault(); sendReply();">
+        <input #fileInput type="file" hidden accept="image/*,application/pdf,.doc,.docx,.txt" (change)="onFileSelected($event)" />
+        <button type="button" class="icon-btn" (click)="openFilePicker()" title="Attach">📎</button>
+        <input
+          class="reply-input"
+          [(ngModel)]="replyText"
+          name="replyText"
+          placeholder="Type your reply…"
+          [disabled]="sending" />
+        <button type="button" class="icon-btn" (click)="toggleRecording()" title="Record voice">🎤</button>
+        <button type="submit" class="reply-btn btn btn-primary"
+                [disabled]="sending || (!replyText.trim() && !pendingAttachment)">
+          {{ sending ? 'Sending…' : 'Send' }}
+        </button>
+      </form>
+    </section>
+
+    <section class="thread empty-pane" *ngIf="!selectedUserId">
+      <p>Select a conversation to view messages.</p>
+    </section>
+  </div>
+</div>

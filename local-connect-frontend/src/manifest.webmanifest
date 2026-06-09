@@ -1,0 +1,23 @@
+{
+  "name": "Local Connect",
+  "short_name": "LocalConnect",
+  "theme_color": "#000000",
+  "background_color": "#f6f3ee",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./",
+  "icons": [
+    {
+      "src": "assets/logo_onboarding.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/logo_onboarding.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

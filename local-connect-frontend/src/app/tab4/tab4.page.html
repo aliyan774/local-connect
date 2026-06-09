@@ -1,0 +1,77 @@
+<ion-header class="custom-header">
+  <ion-toolbar>
+   
+    <ion-title class="ion-text-center">My Profile</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="editProfile()">
+        <ion-icon name="create-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="profile-content">
+  <!-- User Information -->
+  <div class="profile-info">
+    <div class="info-item">
+      <div class="label">User Name</div>
+      <div class="value">{{ userProfile.name }}</div>
+    </div>
+    
+    <div class="info-item">
+      <div class="label">Tagline</div>
+      <div class="value">{{ userProfile.tagline }}</div>
+    </div>
+    
+    <div class="info-item">
+      <div class="label">Email Address</div>
+      <div class="value">{{ userProfile.email }}</div>
+    </div>
+    
+    <div class="info-item">
+      <div class="label">Phone Number</div>
+      <div class="value">{{ userProfile.phone }}</div>
+    </div>
+    
+    <div class="info-item">
+      <div class="label">Location</div>
+      <div class="value">{{ userProfile.location }}</div>
+    </div>
+  </div>
+  
+  <!-- Menu Options -->
+  <div class="menu-options">
+    <button class="menu-item" (click)="navigateTo('tabs/tab3')">
+      <ion-icon name="document-text-outline"></ion-icon>
+      <span>My Requests</span>
+    </button>
+    
+    <button class="menu-item" (click)="navigateTo('notification')">
+      <ion-icon name="notifications-outline"></ion-icon>
+      <span>Notifications</span>
+    </button>
+    
+    <button class="menu-item" (click)="navigateTo('settings')">
+      <ion-icon name="settings-outline"></ion-icon>
+      <span>App Settings</span>
+    </button>
+    
+    <button class="menu-item" (click)="navigateTo('contact-support')">
+      <ion-icon name="headset-outline"></ion-icon>
+      <span>Contact Support</span>
+    </button>
+    
+    <button class="menu-item logout" (click)="logout()">
+      <ion-icon name="log-out-outline"></ion-icon>
+      <span>Logout</span>
+    </button>
+  </div>
+  
+  <!-- Footer -->
+  <div class="profile-footer">
+    <div class="version">App Version: {{ appVersion }}</div>
+    <div class="links">
+      <a (click)="openTerms()">Terms of Service</a> | <a (click)="openPrivacy()">Privacy</a>
+    </div>
+  </div>
+</ion-content>

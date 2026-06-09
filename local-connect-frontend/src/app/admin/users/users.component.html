@@ -1,0 +1,32 @@
+<div class="users-page">
+  <div class="page-toolbar">
+    <h2 class="section-title">Users</h2>
+    <input class="search-input" [(ngModel)]="filter" placeholder="Search by name, email, phone…" />
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading…</div>
+
+  <div *ngIf="!loading" class="table-card">
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Created</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="!filteredUsers.length"><td colspan="6" class="empty">No users found.</td></tr>
+        <tr *ngFor="let u of filteredUsers">
+          <td>{{ u.fullName }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.phoneNumber }}</td>
+          <td><span class="pill" [attr.data-role]="u.role">{{ u.role || 'user' }}</span></td>
+          <td>{{ u.createdAt | date:'mediumDate' }}</td>
+          <td class="actions-cell">
+            <button class="btn btn-secondary" (click)="toggleRole(u)">
+              {{ u.role === 'admin' ? 'Revoke Admin' : 'Make Admin' }}
+            </button>
+            <button class="btn btn-danger" (click)="deleteUser(u)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

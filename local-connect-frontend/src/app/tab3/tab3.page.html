@@ -1,0 +1,90 @@
+<ion-header class="custom-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">My Requests</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Filter Tabs -->
+  <div class="filter-tabs">
+    <button 
+      class="filter-tab" 
+      [ngClass]="{'active': activeFilter === 'All'}" 
+      (click)="filterRequests('All')">
+      All
+    </button>
+    <button 
+      class="filter-tab" 
+      [ngClass]="{'active': activeFilter === 'Confirmed' || activeFilter === 'Pending'}" 
+      (click)="filterRequests('Ongoing')">
+      Ongoing
+    </button>
+    <button 
+      class="filter-tab" 
+      [ngClass]="{'active': activeFilter === 'Completed'}" 
+      (click)="filterRequests('Completed')">
+      Completed
+    </button>
+    <button 
+      class="filter-tab" 
+      [ngClass]="{'active': activeFilter === 'Cancelled'}" 
+      (click)="filterRequests('Cancelled')">
+      Cancelled
+    </button>
+  </div>
+
+  <!-- Request List -->
+  <div class="request-list">
+    <div *ngIf="loading" class="empty-state">
+      <ion-icon name="hourglass-outline"></ion-icon>
+      <p>Loading…</p>
+    </div>
+    <div *ngIf="!loading && errorMsg" class="empty-state">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <p>{{ errorMsg }}</p>
+    </div>
+    <div *ngIf="!loading && !errorMsg && !filteredRequests.length" class="empty-state">
+      <ion-icon name="document-text-outline"></ion-icon>
+      <p>No requests to show.</p>
+      <small>Tap a category and book a service to get started.</small>
+    </div>
+
+    <div class="request-item" *ngFor="let request of filteredRequests" (click)="viewRequestDetails(request)">
+      <div class="request-icon">
+        <ion-icon name="document-text-outline"></ion-icon>
+      </div>
+      
+      <div class="request-details">
+        <div class="request-row">
+          <div class="request-column">
+            <div class="label">Service Name</div>
+            <div class="value">{{ request.serviceName }}</div>
+          </div>
+          
+          <div class="request-column">
+            <div class="label">Status</div>
+            <div class="value status">
+              <span class="status-dot" [style.background-color]="getStatusColor(request.status)"></span>
+              {{ request.status }}
+            </div>
+          </div>
+        </div>
+        
+        <div class="request-row">
+          <div class="request-column">
+            <div class="label">Date & Time</div>
+            <div class="value">{{ request.dateTime }}</div>
+          </div>
+          
+          <div class="request-column">
+            <div class="label">Booking ID</div>
+            <div class="value">{{ request.bookingId }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,31 @@
+<ion-content [fullscreen]="true" class="services-content">
+  <div class="main-container">
+    <div class="page-header">
+      <button class="back-btn" (click)="goBack()" aria-label="Back">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </button>
+      <h1 class="page-title">{{ categoryName }} Services</h1>
+      <button class="search-btn" (click)="search()" aria-label="Search">
+        <ion-icon name="search-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="services-section">
+      <p *ngIf="loading" class="empty-state">Loading services…</p>
+      <p *ngIf="!loading && errorMsg" class="empty-state error">{{ errorMsg }}</p>
+      <p *ngIf="!loading && !errorMsg && !services.length" class="empty-state">No services available in this category yet.</p>
+
+      <div *ngIf="!loading && services.length" class="services-grid">
+        <div class="service-item" *ngFor="let s of services">
+          <div class="service-card">
+            <img [src]="s.icon" [alt]="s.name" (error)="onIconError($event)" />
+          </div>
+          <h3 class="service-name">{{ s.name }}</h3>
+          <p class="service-desc">{{ s.desc }}</p>
+          <p class="service-price">Starting at PKR {{ s.price }}</p>
+          <button class="book-now-btn" (click)="bookservice(s)">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,24 @@
+{
+  "ONBOARDING": {
+    "LANGUAGE": {
+      "TITLE": "Choose Your Preferred Language",
+      "ENGLISH": "English",
+      "URDU": "(Urdu) اردو",
+      "INFO": "You can change your language later in Settings."
+    },
+    "NOTIFICATION": {
+      "TITLE": "\"Local Connect\" Would like to Send you Notification",
+      "INFO": "Stay updated with service confirmations, reminders, and offers.",
+      "ALLOW": "Allow Notification",
+      "DONT_ALLOW": "Don't Allow"
+    },
+    "LOCATION": {
+      "TITLE": "Allow \"Local Connect\" to Access this Device Location",
+      "INFO": "Let us find services near you and provide accurate directions.",
+      "WHILE_USING": "While using this app",
+      "ONLY_ONCE": "Only this time",
+      "DENY": "Deny"
+    },
+    "CONFIRM": "Confirm"
+  }
+} 

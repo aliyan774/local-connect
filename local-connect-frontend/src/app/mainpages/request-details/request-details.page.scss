@@ -1,0 +1,80 @@
+/* Custom Header Styles */
+.custom-header {
+    ion-toolbar {
+      --background: #000000;
+      --color: white;
+      padding: 10px 0;
+    }
+  
+    ion-icon {
+      color: white;
+      font-size: 24px;
+    }
+  
+    ion-title {
+      font-size: 24px;
+      font-weight: 500;
+    }
+  }
+  
+  /* Details Card */
+  .details-card {
+    margin: 15px;
+    padding: 15px;
+    border: 1px solid #e8f5e9;
+    border-radius: 12px;
+    background-color: white;
+  }
+  
+  .card-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 15px 0;
+    color: #000;
+  }
+  
+  .details-row {
+    display: flex;
+    margin-bottom: 15px;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  .details-column {
+    flex: 1;
+    
+    &:first-child {
+      margin-right: 10px;
+    }
+  }
+  
+  .label {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 5px;
+  }
+  
+  .value {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+  }
+  
+  /* Call Button */
+  .call-button {
+    padding: 10px 15px;
+    background-color: #e8f5e9;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #000;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    
+    &:hover {
+      background-color: #d4ecd6;
+    }
+  }

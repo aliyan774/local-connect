@@ -1,0 +1,106 @@
+<ion-header class="custom-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Live Chat</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="chat-content">
+  <div class="chat-container">
+    <div class="messages-container">
+      <div *ngIf="loading && !messages.length" class="status-line">Loading…</div>
+      <div *ngIf="errorMsg" class="status-line error">{{ errorMsg }}</div>
+
+      <div *ngFor="let message of messages"
+           [ngClass]="{'message-container': true, 'user-message': message.isUser, 'agent-message': !message.isUser}">
+
+        <!-- Text Message -->
+        <div *ngIf="message.type === 'text'" class="message-bubble">
+          {{ message.text }}
+          <div class="message-time">{{ message.timestamp }}</div>
+        </div>
+
+        <!-- Audio Message -->
+        <div *ngIf="message.type === 'audio'" class="message-bubble audio-message">
+          <audio *ngIf="message.attachment?.dataUrl" controls preload="metadata" [src]="message.attachment?.dataUrl"></audio>
+          <div *ngIf="!message.attachment?.dataUrl" class="audio-fallback">
+            <ion-icon name="mic"></ion-icon>
+            <span>{{ message.audioLength || 'Voice message' }}</span>
+          </div>
+          <div class="message-time">{{ message.timestamp }}</div>
+        </div>
+
+        <!-- Image Message -->
+        <div *ngIf="message.type === 'image' && message.attachment" class="message-bubble image-message">
+          <a [href]="message.attachment.dataUrl" target="_blank">
+            <img [src]="message.attachment.dataUrl" [alt]="message.attachment.name || 'image'" />
+          </a>
+          <div *ngIf="message.text" class="img-caption">{{ message.text }}</div>
+          <div class="message-time">{{ message.timestamp }}</div>
+        </div>
+
+        <!-- File Message -->
+        <div *ngIf="message.type === 'file' && message.attachment" class="message-bubble file-message">
+          <a class="file-link" [href]="message.attachment.dataUrl" [download]="message.attachment.name">
+            <ion-icon name="document-attach-outline"></ion-icon>
+            <div class="file-info">
+              <div class="file-name">{{ message.attachment.name || 'file' }}</div>
+              <div class="file-size">{{ formatBytes(message.attachment.size) }}</div>
+            </div>
+          </a>
+          <div *ngIf="message.text" class="file-caption">{{ message.text }}</div>
+          <div class="message-time">{{ message.timestamp }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="showWelcomeMessage && !messages.length" class="welcome-container">
+      <div class="welcome-bubble">
+        <div class="welcome-text">Hi, how can we help you?</div>
+        <div class="agent-avatar">
+          <img src="assets/p14.png" alt="Agent">
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Recording Bar -->
+<div *ngIf="recording" class="recording-bar">
+  <span class="rec-dot"></span>
+  <span class="rec-label">Recording…</span>
+  <span class="rec-time">{{ formatBytes(recordingSeconds * 1000) === '' ? '' : '' }}{{ recordingSeconds }}s</span>
+  <button class="rec-btn rec-cancel" (click)="cancelRecording()">Cancel</button>
+  <button class="rec-btn rec-stop" (click)="stopRecording()">Send</button>
+</div>
+
+<!-- Pending Attachment Preview -->
+<div *ngIf="pendingAttachment && !recording" class="attachment-preview">
+  <img *ngIf="pendingAttachment.kind === 'image'" [src]="pendingAttachment.dataUrl" alt="preview" />
+  <div *ngIf="pendingAttachment.kind === 'file'" class="file-preview">
+    <ion-icon name="document-attach-outline"></ion-icon>
+    <div>
+      <div class="prev-name">{{ pendingAttachment.name }}</div>
+      <div class="prev-size">{{ formatBytes(pendingAttachment.size) }}</div>
+    </div>
+  </div>
+  <button class="remove-attach" (click)="clearPendingAttachment()" aria-label="Remove">×</button>
+</div>
+
+<!-- Input Bar -->
+<div class="input-container" *ngIf="!recording">
+  <div class="input-wrapper">
+    <ion-icon name="attach-outline" class="input-icon" (click)="openFilePicker()" title="Attach file"></ion-icon>
+    <input #fileInput type="file" hidden accept="image/*,application/pdf,.doc,.docx,.txt" (change)="onFileSelected($event)" />
+    <input type="text"
+           placeholder="Type your message here..."
+           [(ngModel)]="newMessage"
+           name="newMessage"
+           [disabled]="sending"
+           (keyup.enter)="sendMessage()" />
+    <ion-icon name="mic-outline" class="input-icon" (click)="toggleRecording()" title="Record voice"></ion-icon>
+    <ion-icon name="send-outline" class="input-icon send-icon" (click)="sendMessage()" title="Send"></ion-icon>
+  </div>
+</div>

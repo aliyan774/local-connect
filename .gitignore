@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+*/node_modules/
+**/node_modules/
+
+# Environment files (KEEP OUT — contains MongoDB URI, JWT secret)
+.env
+*/.env
+**/.env
+.env.local
+.env.*.local
+
+# Build output
+dist/
+www/
+build/
+out-tsc/
+.angular/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+log.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.sw[mnpcod]
+
+# OS
+.DS_Store
+Thumbs.db
+__MACOSX/
+$RECYCLE.BIN/
+
+# Tool result caches
+.claude/
+.tmp/
+tmp/
+
+# Backend specifics
+local-connect-backend/debug-admin.js
+local-connect-backend/test-admin.js
+local-connect-backend/test-admin-endpoint.js
+local-connect-backend/updateBookingStatus.js
+
+# Mongo dumps & misc
+*.bson
+*.gz
+
+# Specs (intentionally kept in repo — comment out the next line if you want to ship them)
+# *.docx

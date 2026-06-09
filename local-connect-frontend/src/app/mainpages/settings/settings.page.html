@@ -1,0 +1,125 @@
+<ion-header class="custom-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Settings</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="settings-content">
+  <!-- Account & General Settings -->
+  <div class="settings-section">
+    <h2 class="section-title">Account & General Settings</h2>
+    
+    <button class="setting-button" (click)="changePassword()">
+      Change Password
+    </button>
+    
+    <button class="setting-button" (click)="changeLanguage()">
+      Language Preferences
+    </button>
+  </div>
+  
+  <!-- Notification Settings -->
+  <div class="settings-section">
+    <h2 class="section-title">Notification Settings</h2>
+    
+    <div class="setting-item">
+      <div class="setting-label">Enable Notifications</div>
+      <label class="toggle">
+        <input type="checkbox" 
+               [checked]="settings.notifications.enabled"
+               (change)="toggleSetting('notifications', 'enabled')">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    
+    <div class="setting-item">
+      <div class="setting-label">Service Updates</div>
+      <label class="toggle">
+        <input type="checkbox" 
+               [checked]="settings.notifications.serviceUpdates"
+               [disabled]="!settings.notifications.enabled"
+               (change)="toggleSetting('notifications', 'serviceUpdates')">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    
+    <div class="setting-item">
+      <div class="setting-label">Promotions</div>
+      <label class="toggle">
+        <input type="checkbox" 
+               [checked]="settings.notifications.promotions"
+               [disabled]="!settings.notifications.enabled"
+               (change)="toggleSetting('notifications', 'promotions')">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    
+    <div class="setting-item">
+      <div class="setting-label">Booking Reminders</div>
+      <label class="toggle">
+        <input type="checkbox" 
+               [checked]="settings.notifications.bookingReminders"
+               [disabled]="!settings.notifications.enabled"
+               (change)="toggleSetting('notifications', 'bookingReminders')">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+  </div>
+  
+  <!-- Location Settings -->
+  <div class="settings-section">
+    <h2 class="section-title">Location Settings</h2>
+    
+    <div class="setting-item">
+      <div class="setting-label">Enable Location Services</div>
+      <label class="toggle">
+        <input type="checkbox" 
+               [checked]="settings.location.enabled"
+               (change)="toggleSetting('location', 'enabled')">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    
+    <div class="setting-item">
+      <div class="setting-label">Use Current Location</div>
+      <label class="toggle">
+        <input type="checkbox" 
+               [checked]="settings.location.useCurrentLocation"
+               [disabled]="!settings.location.enabled"
+               (change)="toggleSetting('location', 'useCurrentLocation')">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    
+    <div class="setting-item-column">
+      <div class="setting-label">Manual Address Entry</div>
+      <input type="text" 
+             placeholder="Enter Your Address Here" 
+             [(ngModel)]="settings.location.manualAddress"
+             [disabled]="!settings.location.enabled || settings.location.useCurrentLocation">
+    </div>
+  </div>
+  
+  <!-- Miscellaneous -->
+  <div class="settings-section">
+    <h2 class="section-title">Miscellaneous</h2>
+    
+    <button class="setting-button with-icon" (click)="aboutApp()">
+      <ion-icon name="information-circle-outline"></ion-icon>
+      <span>About the App</span>
+    </button>
+    
+    <button class="setting-button with-icon" (click)="sendFeedback()">
+      <ion-icon name="chatbubble-outline"></ion-icon>
+      <span>Send Feedback</span>
+    </button>
+    
+    <button class="setting-button with-icon" (click)="contactSupport()">
+      <ion-icon name="headset-outline"></ion-icon>
+      <span>Contact Support</span>
+    </button>
+  </div>
+</ion-content>

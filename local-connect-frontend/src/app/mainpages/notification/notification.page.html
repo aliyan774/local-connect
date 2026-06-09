@@ -1,0 +1,45 @@
+<ion-header class="custom-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Notification</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="markAllAsRead()" class="mark-read-btn">
+        Mark all read
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="notification-container">
+    <div *ngIf="loading" class="empty-state">
+      <ion-icon name="hourglass-outline"></ion-icon>
+      <p>Loading notifications…</p>
+    </div>
+    <div *ngIf="!loading && errorMsg" class="empty-state">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <p>{{ errorMsg }}</p>
+    </div>
+    <div *ngIf="!loading && !errorMsg && !notifications.length" class="empty-state">
+      <ion-icon name="notifications-off-outline"></ion-icon>
+      <p>You're all caught up.</p>
+      <small>New booking updates and offers will appear here.</small>
+    </div>
+
+    <div class="notification-item" *ngFor="let notification of notifications">
+      <div class="notification-icon">
+        <ion-icon name="notifications-outline"></ion-icon>
+        <div class="notification-dot" *ngIf="!notification.isRead"></div>
+      </div>
+      <div class="notification-content">
+        <div class="notification-header">
+          <h2 class="notification-title">{{ notification.title }}</h2>
+          <span class="notification-time">{{ notification.timestamp }}</span>
+        </div>
+        <p class="notification-message">{{ notification.message }}</p>
+      </div>
+    </div>
+  </div>
+</ion-content>

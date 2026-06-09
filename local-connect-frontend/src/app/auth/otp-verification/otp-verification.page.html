@@ -1,0 +1,29 @@
+<ion-content class="auth-page">
+  <button class="back-btn" (click)="goBack()" aria-label="Back">
+    <ion-icon name="chevron-back-outline"></ion-icon>
+  </button>
+
+  <img class="logo" src="assets/logo_onboarding.png" alt="Local Connect" />
+
+  <div class="auth-container">
+    <h2 class="title">Verification Code</h2>
+    <p class="subtitle">We've sent a 4-digit code to your email. Enter it below to continue.</p>
+
+    <div class="otp-row">
+      <input
+        *ngFor="let _ of digits; let i = index"
+        #digitInput
+        type="tel"
+        inputmode="numeric"
+        maxlength="1"
+        class="otp-digit"
+        [value]="digits[i]"
+        (input)="onInput(i, $event)"
+        (keydown)="onKeydown(i, $event)" />
+    </div>
+
+    <ion-button expand="full" class="primary-btn" (click)="verify()">Verify</ion-button>
+
+    <p class="footer-text">Didn't receive a code? <span class="link" (click)="resend()">Resend.</span></p>
+  </div>
+</ion-content>

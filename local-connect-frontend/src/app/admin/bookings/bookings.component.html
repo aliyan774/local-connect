@@ -1,0 +1,46 @@
+<div class="page">
+  <div class="page-toolbar">
+    <h2 class="section-title">Bookings</h2>
+  </div>
+
+  <div class="filter-tabs">
+    <button *ngFor="let f of ['all','pending','confirmed','completed','cancelled']"
+            class="tab"
+            [class.active]="filter === f"
+            (click)="setFilter($any(f))">
+      {{ f | titlecase }} <span class="count">{{ count(f) }}</span>
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading…</div>
+
+  <div *ngIf="!loading" class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Service</th><th>Category</th><th>Customer</th><th>Date</th>
+          <th>Location</th><th>Cost</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="!filtered.length"><td colspan="9" class="empty">No bookings.</td></tr>
+        <tr *ngFor="let b of filtered">
+          <td class="mono">#{{ b._id.slice(-6) }}</td>
+          <td>{{ b.service }}</td>
+          <td>{{ b.category }}</td>
+          <td class="mono">{{ b.userId?.fullName || (b.userId | slice:-6) }}</td>
+          <td>{{ b.date }} {{ b.time }}</td>
+          <td class="loc-cell">{{ b.location }}</td>
+          <td>PKR {{ b.estimatedCost }}</td>
+          <td><span class="pill" [attr.data-status]="b.status">{{ b.status }}</span></td>
+          <td class="actions-cell">
+            <button *ngIf="b.status === 'pending'" class="btn btn-primary" (click)="confirm(b)">Confirm</button>
+            <button *ngIf="b.status === 'confirmed'" class="btn btn-primary" (click)="complete(b)">Complete</button>
+            <button *ngIf="b.status !== 'cancelled' && b.status !== 'completed'" class="btn btn-warning" (click)="cancel(b)">Cancel</button>
+            <button class="btn btn-danger" (click)="delete(b)" title="Delete permanently">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

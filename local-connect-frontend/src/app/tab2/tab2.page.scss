@@ -1,0 +1,133 @@
+.categories-content {
+  --padding-start: 0;
+  --padding-end: 0;
+  --background: #fff;
+}
+
+.main-container {
+  padding: 0;
+  padding-bottom: 80px;
+}
+
+// Black header with rounded bottom
+.container-header {
+  background-color: #000;
+  padding: 20px 16px 40px 16px;
+  border-radius: 0px 0px 28px 28px;
+}
+
+.greeting-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .greeting-text {
+    h1 {
+      font-size: 26px;
+      margin: 0;
+      font-weight: 700;
+      color: #fff;
+    }
+  }
+
+  .notification-icons {
+    display: flex;
+    gap: 18px;
+
+    .icon-container {
+      position: relative;
+      cursor: pointer;
+
+      ion-icon {
+        font-size: 24px;
+        color: #fff;
+      }
+
+      .notification-dot {
+        position: absolute;
+        top: -2px;
+        right: -2px;
+        width: 8px;
+        height: 8px;
+        background-color: #ff3b30;
+        border-radius: 50%;
+        border: 1.5px solid #000;
+      }
+    }
+  }
+}
+
+// Search bar overlapping black header
+.search-container {
+  position: relative;
+  top: 28px;
+
+  .custom-searchbar {
+    --background: #fff;
+    --color: #333;
+    --placeholder-color: #999;
+    --icon-color: #2e7d32;
+    --border-radius: 8px;
+    --box-shadow: 0px 2px 8px 0px rgba(76, 175, 80, 0.18);
+    padding: 0;
+  }
+}
+
+// Categories grid section
+.categories-section {
+  padding: 28px 16px 16px 16px;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 12px;
+}
+
+.category-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.category-card {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #fff;
+  border: 1px solid #c8e6c9;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 4px 4px 0px 0px #D1EDC0;
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+.cat_name {
+  text-align: center;
+  color: #000;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 8px 0 0 0;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 24px;
+  color: #777;
+
+  ion-icon { font-size: 48px; color: #bbb; margin-bottom: 12px; }
+  p { margin: 0 0 4px 0; font-size: 14px; font-weight: 500; color: #555; }
+  small { font-size: 12px; color: #999; }
+}

@@ -1,0 +1,57 @@
+<ion-content [fullscreen]="true" class="categories-content">
+  <div class="main-container">
+    <div class="container-header">
+      <div class="greeting-section">
+        <div class="greeting-text">
+          <h1>All Categories</h1>
+        </div>
+        <div class="notification-icons">
+          <div (click)="goTOChat()" class="icon-container">
+            <ion-icon name="chatbubble-outline"></ion-icon>
+            <span class="notification-dot" *ngIf="(badges.chatUnread | async)"></span>
+          </div>
+          <div (click)="goToNoti()" class="icon-container">
+            <ion-icon name="notifications-outline"></ion-icon>
+            <span class="notification-dot" *ngIf="(badges.notifUnread | async)"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-container">
+        <ion-searchbar
+          [(ngModel)]="searchTerm"
+          (ionInput)="filterCategories($event)"
+          placeholder="Search for services..."
+          class="custom-searchbar">
+        </ion-searchbar>
+      </div>
+    </div>
+
+    <div class="categories-section">
+      <div *ngIf="loading" class="empty-state">
+        <ion-icon name="hourglass-outline"></ion-icon>
+        <p>Loading categories…</p>
+      </div>
+
+      <div *ngIf="!loading && !filteredCategories.length && searchTerm" class="empty-state">
+        <ion-icon name="search-outline"></ion-icon>
+        <p>No categories match "{{ searchTerm }}".</p>
+      </div>
+
+      <div *ngIf="!loading && !categories.length" class="empty-state">
+        <ion-icon name="grid-outline"></ion-icon>
+        <p>No categories available right now.</p>
+        <small>Please check back later.</small>
+      </div>
+
+      <div *ngIf="!loading && filteredCategories.length" class="categories-grid">
+        <div class="category-item" *ngFor="let category of filteredCategories" (click)="getCat(category)">
+          <div class="category-card">
+            <img [src]="category.image" [alt]="category.name" />
+          </div>
+          <p class="cat_name">{{ category.name }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

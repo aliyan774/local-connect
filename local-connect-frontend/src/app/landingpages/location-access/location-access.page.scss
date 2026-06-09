@@ -1,0 +1,64 @@
+.permission-page {
+  --background: #000;
+  background-color: #000;
+  color: #fff;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  padding: 32px 24px;
+}
+
+.icon-wrap {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #d8f0d0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+
+  ion-icon {
+    font-size: 56px;
+    color: #000;
+  }
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  color: #fff;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #ccc;
+  margin: 0 0 48px 0;
+  line-height: 1.5;
+  max-width: 320px;
+}
+
+.primary-btn {
+  --background: #d8f0d0;
+  --color: #000;
+  --border-radius: 8px;
+  --box-shadow: none;
+  font-weight: 700;
+  font-size: 15px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.skip-link {
+  color: #ccc;
+  font-size: 14px;
+  margin: 20px 0 0 0;
+  cursor: pointer;
+}

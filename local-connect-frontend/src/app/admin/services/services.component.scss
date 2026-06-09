@@ -1,0 +1,61 @@
+.page { max-width: 1500px; }
+
+.page-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+
+  .section-title { flex: 1; font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 700; margin: 0; min-width: 120px; }
+  .search-input {
+    padding: 8px 12px; border: 1px solid #ddd; border-radius: 8px;
+    font-size: 13px; outline: none; background: #fff;
+    &:focus { border-color: #225900; }
+  }
+}
+
+.btn {
+  padding: 7px 14px; border-radius: 6px; border: 1px solid transparent;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  &.btn-primary { background: #d8f0d0; color: #000; border-color: #225900; }
+  &.btn-secondary { background: #f0f0f0; color: #333; border-color: #d0d0d0; }
+  &.btn-danger { background: #ffe1e1; color: #8a0000; border-color: #ffb3b3; }
+}
+
+.loading { color: #777; padding: 20px; }
+
+.table-card {
+  background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; overflow: auto;
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
+  th { background: #fafafa; font-weight: 600; color: #444; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  tr:last-child td { border-bottom: none; }
+  td.empty { text-align: center; color: #888; padding: 30px; }
+  .row-icon { width: 32px; height: 32px; object-fit: contain; }
+  .desc-cell { max-width: 360px; color: #555; }
+  .cat-pill { display: inline-block; padding: 3px 10px; border-radius: 12px; background: #f0f8eb; color: #225900; font-size: 12px; font-weight: 500; }
+  .actions-cell { display: flex; gap: 6px; }
+}
+
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.modal {
+  background: #fff; border-radius: 12px; padding: 24px;
+  width: 90%; max-width: 480px; box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+  max-height: 90vh; overflow-y: auto;
+  h3 { margin: 0 0 16px 0; font-family: 'Unbounded', sans-serif; font-size: 16px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: #555; margin: 10px 0 4px 0; }
+  .input {
+    width: 100%; padding: 8px 10px;
+    border: 1px solid #ddd; border-radius: 6px;
+    font-size: 13px; font-family: inherit;
+    box-sizing: border-box;
+    background: #fff;
+    &:focus { outline: none; border-color: #225900; }
+  }
+  textarea.input { resize: vertical; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+}

@@ -1,0 +1,72 @@
+<ion-content class="login-page">
+  <img class="logo" src="assets/logo_onboarding.png" alt="Local Connect Logo" />
+
+  <div class="auth-container">
+    <div class="auth-header">
+      <span class="tab" [ngClass]="{'active': !isSignIn, 'inactive': isSignIn}" (click)="toggleView()">Sign Up</span>
+      <span class="tab" [ngClass]="{'active': isSignIn, 'inactive': !isSignIn}" (click)="toggleView()">Sign In</span>
+    </div>
+
+    <!-- Sign In View -->
+    <div *ngIf="isSignIn" class="main-section">
+      <h2 class="welcome-title">Welcome Back!</h2>
+      <p class="subtitle">Please sign in using</p>
+
+      <div class="input-container">
+        <ion-icon name="mail-outline"></ion-icon>
+        <ion-input [(ngModel)]="signin.email" name="signinEmail" placeholder="Email Address" type="email"></ion-input>
+      </div>
+
+      <div class="input-container">
+        <ion-icon name="lock-closed-outline"></ion-icon>
+        <ion-input [(ngModel)]="signin.password" name="signinPassword" [type]="showPassword ? 'text' : 'password'" placeholder="Your password"></ion-input>
+        <ion-icon class="eye-icon" [name]="showPassword ? 'eye-outline' : 'eye-off-outline'" (click)="togglePasswordVisibility()"></ion-icon>
+      </div>
+
+      <p *ngIf="errorMsg" class="error-text">{{ errorMsg }}</p>
+
+      <p class="forgot-password" (click)="goToForgotPassword()">Forget Password?</p>
+
+      <ion-button expand="full" class="login-btn" [disabled]="loading" (click)="loginBtn()">
+        {{ loading ? 'Signing in...' : 'Login' }}
+      </ion-button>
+
+      <p class="signup-text">Don't have an account? <span class="signup-link" (click)="toggleView()">Sign Up.</span></p>
+    </div>
+
+    <!-- Sign Up View -->
+    <div *ngIf="!isSignIn" class="main-section">
+      <h2 class="welcome-title">Create Account</h2>
+      <p class="subtitle">Please sign up using</p>
+
+      <div class="input-container">
+        <ion-icon name="person-outline"></ion-icon>
+        <ion-input [(ngModel)]="signup.fullName" name="signupFullName" placeholder="Full Name"></ion-input>
+      </div>
+
+      <div class="input-container">
+        <ion-icon name="mail-outline"></ion-icon>
+        <ion-input [(ngModel)]="signup.email" name="signupEmail" placeholder="Email Address" type="email"></ion-input>
+      </div>
+
+      <div class="input-container">
+        <ion-icon name="call-outline"></ion-icon>
+        <ion-input [(ngModel)]="signup.phoneNumber" name="signupPhone" placeholder="Phone Number" type="tel"></ion-input>
+      </div>
+
+      <div class="input-container">
+        <ion-icon name="lock-closed-outline"></ion-icon>
+        <ion-input [(ngModel)]="signup.password" name="signupPassword" [type]="showPassword ? 'text' : 'password'" placeholder="Create password"></ion-input>
+        <ion-icon class="eye-icon" [name]="showPassword ? 'eye-outline' : 'eye-off-outline'" (click)="togglePasswordVisibility()"></ion-icon>
+      </div>
+
+      <p *ngIf="errorMsg" class="error-text">{{ errorMsg }}</p>
+
+      <ion-button expand="full" class="login-btn" [disabled]="loading" (click)="signupBtn()">
+        {{ loading ? 'Creating...' : 'Sign Up' }}
+      </ion-button>
+
+      <p class="signup-text">Already have an account? <span class="signup-link" (click)="toggleView()">Sign In.</span></p>
+    </div>
+  </div>
+</ion-content>

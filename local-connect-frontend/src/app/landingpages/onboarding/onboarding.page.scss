@@ -1,0 +1,115 @@
+.language-selection {
+    color: white;
+    text-align: center;
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 85vh;
+        background-color: #000;
+        margin-top: 5vh;
+        border-radius: 20px 20px 0px 0px;
+    }
+
+    .title {
+        font-size: 25px;
+        margin-bottom: 60px;
+        color: #fff;
+        margin-top: 5px;
+    }
+
+    .language-box {
+        width: 90%;
+        max-width: 360px;
+        border: 2px solid #c5e1a5;
+        /* Light green border */
+        border-radius: 12px;
+        // padding: 5px;
+        margin-bottom: 15px;
+        margin-left: 5%;
+    }
+
+    .language-item {
+        width: 90%;
+        color: white;
+        font-size: 1rem;
+        font-weight: 500;
+        margin-left: 5%;
+        --background: #000;
+    }
+
+    ion-radio::part(container) {
+        border: 2px solid #c5e1a5;
+        width: 20px;
+        height: 20px;
+        background-color: #fff;
+    }
+
+    ion-radio::part(mark) {
+        background: #c5e1a5;
+
+    }
+
+    .info-text {
+        font-size: 0.95rem;
+        color: #d3d3d3;
+        margin-top: 1rem;
+    }
+
+    .confirm-btn {
+        margin-top: 2rem;
+        background: #c5e1a5;
+        color: black;
+        font-weight: bold;
+        width: 90%;
+        max-width: 360px;
+        border-radius: 12px;
+        font-size: 12px !important;
+        margin-left: 5%;
+    }
+
+    .confirm-btn1 {
+        background: #ffffff;
+        color: black;
+        font-weight: bold;
+        width: 90%;
+        max-width: 360px;
+        border-radius: 12px;
+        font-size: 12px !important;
+        margin-left: 5%;
+    }
+
+    .confirm-btn-tp {
+        color: white;
+        font-weight: bold;
+        width: 90%;
+        max-width: 360px;
+        // border-radius: 12px;
+        font-size: 12px !important;
+        margin-left: 5%;
+        border:solid 1px #fff;
+        margin-top: 10px;
+    }
+
+    .confirm-btn::part(native) {
+        background: #D1EDC0;
+    }
+
+    .confirm-btn-tp::part(native) {
+        background: transparent;
+    }
+
+    .confirm-btn1::part(native) {
+        background: #fff;
+    }
+
+    .main-onboarding{
+        width: 50%;
+        margin-top: 35px;       
+    }
+    .sub-div{
+        width: 100%;
+    }
+}       

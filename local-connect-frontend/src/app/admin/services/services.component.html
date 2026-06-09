@@ -1,0 +1,63 @@
+<div class="page">
+  <div class="page-toolbar">
+    <h2 class="section-title">Services</h2>
+    <input class="search-input" [(ngModel)]="filterText" placeholder="Search…" name="srvSearch" />
+    <select class="search-input" [(ngModel)]="filterCategory" name="srvFilterCat">
+      <option value="">All categories</option>
+      <option *ngFor="let c of categories" [value]="c.name">{{ c.name }}</option>
+    </select>
+    <button class="btn btn-primary" (click)="openNew()">+ New Service</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading…</div>
+
+  <div *ngIf="!loading" class="table-card">
+    <table>
+      <thead>
+        <tr><th>Icon</th><th>Name</th><th>Category</th><th>Description</th><th>Price</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="!filtered.length"><td colspan="6" class="empty">No services match the filters.</td></tr>
+        <tr *ngFor="let s of filtered">
+          <td><img class="row-icon" [src]="s.imageUrl" [alt]="s.name" /></td>
+          <td>{{ s.name }}</td>
+          <td><span class="cat-pill">{{ s.category }}</span></td>
+          <td class="desc-cell">{{ s.description }}</td>
+          <td>PKR {{ s.price }}</td>
+          <td class="actions-cell">
+            <button class="btn btn-secondary" (click)="openEdit(s)">Edit</button>
+            <button class="btn btn-danger" (click)="delete(s)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="showForm" class="modal-overlay" (click)="closeForm()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h3>{{ editing ? 'Edit Service' : 'New Service' }}</h3>
+
+      <label>Name</label>
+      <input class="input" [(ngModel)]="draft.name" name="svcName" />
+
+      <label>Category</label>
+      <select class="input" [(ngModel)]="draft.category" name="svcCat">
+        <option *ngFor="let c of categories" [value]="c.name">{{ c.name }}</option>
+      </select>
+
+      <label>Description</label>
+      <textarea class="input" rows="3" [(ngModel)]="draft.description" name="svcDesc"></textarea>
+
+      <label>Image URL (path)</label>
+      <input class="input" [(ngModel)]="draft.imageUrl" name="svcImage" placeholder="assets/leak-repair.png" />
+
+      <label>Price (PKR)</label>
+      <input class="input" type="number" [(ngModel)]="draft.price" name="svcPrice" />
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" (click)="closeForm()">Cancel</button>
+        <button class="btn btn-primary" (click)="save()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>

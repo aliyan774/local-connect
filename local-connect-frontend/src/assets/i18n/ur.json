@@ -1,0 +1,112 @@
+{
+  "COMMON": {
+    "SAVE": "محفوظ کریں",
+    "CANCEL": "منسوخ کریں",
+    "DELETE": "حذف کریں",
+    "EDIT": "ترمیم کریں",
+    "SUBMIT": "جمع کرائیں",
+    "BACK": "واپس",
+    "NEXT": "اگلا",
+    "DONE": "مکمل",
+    "SEARCH": "تلاش کریں",
+    "SETTINGS": "ترتیبات",
+    "PROFILE": "پروفائل",
+    "LOGOUT": "لاگ آؤٹ",
+    "LOADING": "لوڈ ہو رہا ہے...",
+    "ERROR": "خرابی",
+    "SUCCESS": "کامیابی",
+    "WARNING": "انتباہ",
+    "INFO": "معلومات"
+  },
+  "ONBOARDING": {
+    "LANGUAGE": {
+      "TITLE": "اپنی ترجیحی زبان منتخب کریں",
+      "ENGLISH": "English",
+      "URDU": "(Urdu) اردو",
+      "INFO": "آپ بعد میں ترتیبات میں اپنی زبان تبدیل کر سکتے ہیں۔"
+    },
+    "NOTIFICATION": {
+      "TITLE": "\"لوکل کنیکٹ\" آپ کو اطلاعات بھیجنے کی اجازت چاہتا ہے",
+      "INFO": "خدمات کی تصدیق، یاد دہانیوں اور پیشکشوں سے اپڈیٹ رہیں۔",
+      "ALLOW": "اطلاعات کی اجازت دیں",
+      "DONT_ALLOW": "اجازت نہ دیں"
+    },
+    "LOCATION": {
+      "TITLE": "\"لوکل کنیکٹ\" کو آپ کے ڈیوائس کی لوکیشن تک رسائی کی اجازت دیں",
+      "INFO": "ہمیں آپ کے قریب خدمات تلاش کرنے اور درست ہدایات فراہم کرنے کی اجازت دیں۔",
+      "WHILE_USING": "ایپ استعمال کرتے ہوئے",
+      "ONLY_ONCE": "صرف اس بار",
+      "DENY": "انکار کریں"
+    },
+    "CONFIRM": "تصدیق کریں"
+  },
+  "AUTH": {
+    "LOGIN": {
+      "TITLE": "لاگ ان",
+      "EMAIL": "ای میل",
+      "PASSWORD": "پاس ورڈ",
+      "FORGOT_PASSWORD": "پاس ورڈ بھول گئے؟",
+      "LOGIN_BUTTON": "لاگ ان",
+      "REGISTER_LINK": "اکاؤنٹ نہیں ہے؟ رجسٹر کریں",
+      "INVALID_CREDENTIALS": "غلط ای میل یا پاس ورڈ"
+    },
+    "REGISTER": {
+      "TITLE": "رجسٹر",
+      "NAME": "مکمل نام",
+      "EMAIL": "ای میل",
+      "PASSWORD": "پاس ورڈ",
+      "CONFIRM_PASSWORD": "پاس ورڈ کی تصدیق کریں",
+      "REGISTER_BUTTON": "رجسٹر",
+      "LOGIN_LINK": "پہلے سے اکاؤنٹ ہے؟ لاگ ان کریں",
+      "PASSWORD_MISMATCH": "پاس ورڈ مماثل نہیں ہیں"
+    }
+  },
+  "TABS": {
+    "HOME": "ہوم",
+    "SERVICES": "خدمات",
+    "BOOKINGS": "بکنگز",
+    "PROFILE": "پروفائل"
+  },
+  "HOME": {
+    "WELCOME": "خوش آمدید",
+    "FIND_SERVICE": "خدمت تلاش کریں",
+    "POPULAR_SERVICES": "مقبول خدمات",
+    "NEARBY_PROVIDERS": "قریبی سروس فراہم کنندگان",
+    "VIEW_ALL": "سب دیکھیں",
+    "NO_SERVICES": "کوئی خدمات دستیاب نہیں ہیں"
+  },
+  "SERVICES": {
+    "TITLE": "خدمات",
+    "CATEGORIES": "زمرے",
+    "PROVIDERS": "سروس فراہم کنندگان",
+    "RATING": "درجہ بندی",
+    "PRICE": "قیمت",
+    "BOOK_NOW": "اب بک کریں",
+    "FILTER": "فلٹر",
+    "SORT": "ترتیب دیں",
+    "NO_RESULTS": "کوئی نتیجہ نہیں ملا"
+  },
+  "PROFILE": {
+    "TITLE": "پروفائل",
+    "PERSONAL_INFO": "ذاتی معلومات",
+    "EDIT_PROFILE": "پروفائل میں ترمیم کریں",
+    "CHANGE_PASSWORD": "پاس ورڈ تبدیل کریں",
+    "LANGUAGE": "زبان",
+    "NOTIFICATIONS": "اطلاعات",
+    "PRIVACY": "رازداری کی ترتیبات",
+    "ABOUT": "ہمارے بارے میں",
+    "HELP": "مدد اور تعاون",
+    "TERMS": "شرائط و ضوابط",
+    "LOGOUT": "لاگ آؤٹ"
+  },
+  "BOOKINGS": {
+    "TITLE": "میری بکنگز",
+    "UPCOMING": "آنے والی",
+    "PAST": "گذشتہ",
+    "CANCELLED": "منسوخ شدہ",
+    "NO_BOOKINGS": "کوئی بکنگ نہیں ملی",
+    "BOOKING_DETAILS": "بکنگ کی تفصیلات",
+    "CANCEL_BOOKING": "بکنگ منسوخ کریں",
+    "RESCHEDULE": "نئی تاریخ طے کریں"
+  }
+} 

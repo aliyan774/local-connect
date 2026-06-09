@@ -1,0 +1,188 @@
+.requests-content {
+  --padding-start: 0;
+  --padding-end: 0;
+  --background: #f6f3ee;
+}
+
+.main-container {
+  padding: 0;
+  padding-bottom: 80px;
+}
+
+.page-header {
+  background-color: #000;
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  padding: 18px 16px 22px 16px;
+  border-radius: 0px 0px 24px 24px;
+
+  .back-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+
+    ion-icon {
+      font-size: 24px;
+      color: #fff;
+    }
+  }
+
+  .page-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+    text-align: center;
+  }
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 20px 16px 8px 16px;
+
+  .filter-tab {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #c8e6c9;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+    cursor: pointer;
+
+    &.active {
+      background: #d8f0d0;
+      color: #000;
+      border-color: #225900;
+    }
+  }
+}
+
+.requests-list {
+  padding: 12px 16px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+  color: #777;
+
+  ion-icon {
+    font-size: 56px;
+    color: #bbb;
+    margin-bottom: 14px;
+  }
+
+  p {
+    font-size: 15px;
+    font-weight: 500;
+    color: #555;
+    margin: 0 0 6px 0;
+  }
+
+  small {
+    font-size: 12px;
+    color: #999;
+    max-width: 280px;
+    display: block;
+  }
+}
+
+.request-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #c8e6c9;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 4px 4px 0 0 #D1EDC0;
+  cursor: pointer;
+
+  .request-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    background: #f6f3ee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+  }
+
+  .request-info {
+    flex: 1;
+    min-width: 0;
+
+    .request-service {
+      font-size: 15px;
+      font-weight: 700;
+      color: #000;
+      margin: 0 0 4px 0;
+    }
+
+    .request-date {
+      font-size: 12px;
+      color: #777;
+      margin: 0 0 6px 0;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 10px;
+
+      &.status-pending {
+        background: #fff4d6;
+        color: #8a6500;
+      }
+      &.status-confirmed {
+        background: #d8f0d0;
+        color: #225900;
+      }
+      &.status-in-progress {
+        background: #d4ebff;
+        color: #0d5a8c;
+      }
+      &.status-completed {
+        background: #d8f0d0;
+        color: #225900;
+      }
+      &.status-cancelled {
+        background: #ffd6d6;
+        color: #8a0000;
+      }
+    }
+  }
+
+  .request-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #000;
+  }
+}

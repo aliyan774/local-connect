@@ -1,0 +1,48 @@
+<ion-content class="language-selection">
+  <img class="main-onboarding" src="assets/logo_onboarding.png" alt="onboarding" />
+  <div class="container">
+    <div *ngIf="selected_onboard == 'first'" class="sub-div">
+      <h2 class="title">{{ translate('ONBOARDING.LANGUAGE.TITLE') }}</h2>
+
+      <ion-radio-group [(ngModel)]="selectedLanguage" name="language">
+        <div class="language-box">
+          <ion-item lines="none" class="language-item">
+            <ion-radio slot="start" value="en"></ion-radio>
+            <ion-label>{{ translate('ONBOARDING.LANGUAGE.ENGLISH') }}</ion-label>
+          </ion-item>
+        </div>
+
+        <div class="language-box">
+          <ion-item lines="none" class="language-item" style="text-align: right;">
+            <ion-radio slot="start" value="ur"></ion-radio>
+            <ion-label>{{ translate('ONBOARDING.LANGUAGE.URDU') }}</ion-label>
+          </ion-item>
+        </div>
+      </ion-radio-group>
+
+      <p class="info-text">{{ translate('ONBOARDING.LANGUAGE.INFO') }}</p>
+
+      <ion-button expand="full" style="margin-top: 5rem;" class="confirm-btn"
+        (click)="confirmSelection('second')">{{ translate('ONBOARDING.CONFIRM') }}</ion-button>
+    </div>
+    <div *ngIf="selected_onboard == 'second'" class="sub-div">
+      <img style="width: 10%;" src="assets/bell.png" />
+      <h2 class="title">{{ translate('ONBOARDING.NOTIFICATION.TITLE') }}</h2>
+
+      <p class="info-text">{{ translate('ONBOARDING.NOTIFICATION.INFO') }}</p>
+
+      <ion-button expand="full" class="confirm-btn" (click)="confirmSelection('third')">{{ translate('ONBOARDING.NOTIFICATION.ALLOW') }}</ion-button>
+      <ion-button expand="full" class="confirm-btn-tp" (click)="confirmSelection('third')">{{ translate('ONBOARDING.NOTIFICATION.DONT_ALLOW') }}</ion-button>
+    </div>
+    <div *ngIf="selected_onboard == 'third'" class="sub-div">
+      <img style="width: 10%;" src="assets/location.png" />
+      <h2 class="title">{{ translate('ONBOARDING.LOCATION.TITLE') }}</h2>
+
+      <p class="info-text">{{ translate('ONBOARDING.LOCATION.INFO') }}</p>
+
+      <ion-button expand="full" class="confirm-btn" (click)="confirmSelection('four')">{{ translate('ONBOARDING.LOCATION.WHILE_USING') }}</ion-button>
+      <ion-button expand="full" class="confirm-btn1" (click)="confirmSelection('four')">{{ translate('ONBOARDING.LOCATION.ONLY_ONCE') }}</ion-button>
+      <ion-button expand="full" class="confirm-btn-tp" (click)="confirmSelection('four')">{{ translate('ONBOARDING.LOCATION.DENY') }}</ion-button>
+    </div>
+  </div>
+</ion-content>

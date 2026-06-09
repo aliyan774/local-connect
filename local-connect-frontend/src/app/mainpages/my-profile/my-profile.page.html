@@ -1,0 +1,63 @@
+<ion-content [fullscreen]="true" class="profile-content">
+  <div class="main-container">
+    <div class="page-header">
+      <button class="back-btn" (click)="goBack()" aria-label="Back">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </button>
+      <h1 class="page-title">My Profile</h1>
+      <button class="edit-btn" (click)="toggleEdit()" aria-label="Edit">
+        <ion-icon [name]="isEditing ? 'checkmark-outline' : 'create-outline'"></ion-icon>
+      </button>
+    </div>
+
+    <div class="profile-section">
+      <div class="avatar-wrap">
+        <div class="avatar">
+          <ion-icon name="person"></ion-icon>
+        </div>
+        <p class="user-name">{{ user.fullName }}</p>
+        <p class="user-email">{{ user.email }}</p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-row">
+          <div class="row-label">
+            <ion-icon name="person-outline"></ion-icon>
+            <span>Full Name</span>
+          </div>
+          <input *ngIf="isEditing" class="row-input" [(ngModel)]="user.fullName" name="fullName" />
+          <p *ngIf="!isEditing" class="row-value">{{ user.fullName }}</p>
+        </div>
+
+        <div class="info-row">
+          <div class="row-label">
+            <ion-icon name="mail-outline"></ion-icon>
+            <span>Email</span>
+          </div>
+          <input *ngIf="isEditing" class="row-input" [(ngModel)]="user.email" name="email" type="email" />
+          <p *ngIf="!isEditing" class="row-value">{{ user.email }}</p>
+        </div>
+
+        <div class="info-row">
+          <div class="row-label">
+            <ion-icon name="call-outline"></ion-icon>
+            <span>Phone</span>
+          </div>
+          <input *ngIf="isEditing" class="row-input" [(ngModel)]="user.phone" name="phone" type="tel" />
+          <p *ngIf="!isEditing" class="row-value">{{ user.phone }}</p>
+        </div>
+
+        <div class="info-row">
+          <div class="row-label">
+            <ion-icon name="location-outline"></ion-icon>
+            <span>Address</span>
+          </div>
+          <input *ngIf="isEditing" class="row-input" [(ngModel)]="user.address" name="address" />
+          <p *ngIf="!isEditing" class="row-value">{{ user.address }}</p>
+        </div>
+      </div>
+
+      <ion-button *ngIf="isEditing" expand="full" class="save-btn" (click)="save()">Save Changes</ion-button>
+    </div>
+  </div>
+</ion-content>

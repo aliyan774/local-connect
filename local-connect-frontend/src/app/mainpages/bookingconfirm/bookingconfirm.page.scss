@@ -1,0 +1,118 @@
+.confirmation-page {
+    --background: #fff;
+  }
+  
+  ion-header {
+    ion-toolbar {
+      --background: #000;
+      --color: #fff;
+      
+      ion-title {
+        font-size: 22px;
+        font-weight: 600;
+        padding: 15px 0;
+      }
+    }
+  }
+  
+  .confirmation-container {
+    padding: 16px;
+  }
+  
+  .success-card {
+    background-color: #e8f5e9;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #c8e6c9;
+  }
+  
+  .success-message {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #2e7d32;
+      margin: 0;
+    }
+  }
+  
+  .success-image {
+    width: 470px;
+    height: 120px;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+  
+  .notification-text {
+    text-align: center;
+    margin-bottom: 24px;
+    
+    p {
+      font-size: 16px;
+      color: #333;
+      margin: 0;
+    }
+  }
+  
+  .summary-section {
+    margin-bottom: 24px;
+    
+    h2 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-top: 0;
+      margin-bottom: 16px;
+      color: #000;
+    }
+  }
+  
+  .summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    
+    .label {
+      font-weight: 500;
+      color: #555;
+    }
+    
+    .value {
+      font-weight: 500;
+      color: #000;
+    }
+    
+    &.total {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #eee;
+      
+      .label, .value {
+        font-weight: 600;
+        font-size: 17px;
+      }
+    }
+  }
+  
+  .instructions-text {
+    color: #333;
+    line-height: 1.5;
+    margin: 0;
+  }
+  
+  .submit-btn {
+    --background: #4caf50;
+    --border-radius: 8px;
+    --color: #fff;
+    margin-top: 24px;
+    height: 48px;
+    font-weight: 600;
+    font-size: 16px;
+  }

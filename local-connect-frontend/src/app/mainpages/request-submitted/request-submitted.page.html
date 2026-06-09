@@ -1,0 +1,64 @@
+<ion-header class="custom-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Request Submitted</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Confirmation Banner -->
+  <div class="confirmation-banner">
+    <div class="banner-content">
+      <div class="banner-image">
+        <img src="assets/Group13.png" alt="Confirmation Person">
+      </div>
+      <div class="banner-text">
+        <h2>Thank you!</h2>
+        <p>Your request has been submitted.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Message -->
+  <div class="confirmation-message">
+    <p>Our Support Team Will Review Your Request And Get Back To You Within 24 Hours.</p>
+  </div>
+
+  <!-- Request Details -->
+  <div class="details-section">
+    <h2 class="section-title">Request Details Summary</h2>
+
+    <div class="detail-item">
+      <span class="detail-label">Request ID:</span>
+      <span class="detail-value">{{ requestDetails.id }}</span>
+    </div>
+
+    <div class="detail-item">
+      <span class="detail-label">Submitted:</span>
+      <span class="detail-value">{{ requestDetails.submitted }}</span>
+    </div>
+
+    <div class="detail-item">
+      <span class="detail-label">Description:</span>
+      <span class="detail-value">"{{ requestDetails.description }}"</span>
+    </div>
+
+    <div class="detail-item">
+      <span class="detail-label">Status:</span>
+      <span class="detail-value">{{ requestDetails.status }}</span>
+    </div>
+  </div>
+
+  <!-- Additional Information -->
+  <div class="additional-info">
+    <p>For Urgent Inquiries, Call: {{ phoneNumber }}</p>
+    <p>Track Your Request In 'My Requests'</p>
+  </div>
+
+  <!-- Back to Home Button -->
+  <div class="button-container">
+    <button class="action-button" (click)="backToHome()">Back to Home</button>
+  </div>
+</ion-content>

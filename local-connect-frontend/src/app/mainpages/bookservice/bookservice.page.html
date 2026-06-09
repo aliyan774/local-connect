@@ -1,0 +1,87 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button text="" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Book Your Service</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content [fullscreen]="true" class="booking-page">
+  <div *ngIf="!loadingCategories && !categories.length" class="empty-state-pad">
+    <ion-icon name="alert-circle-outline"></ion-icon>
+    <p>Could not load service categories.</p>
+    <small>Please check your connection and refresh.</small>
+  </div>
+
+  <div *ngIf="loadingCategories" class="empty-state-pad">
+    <ion-icon name="hourglass-outline"></ion-icon>
+    <p>Loading available services…</p>
+  </div>
+
+  <div class="form-container" *ngIf="!loadingCategories && categories.length">
+    <div class="form-group">
+      <ion-label>Category:</ion-label>
+      <ion-item lines="none" class="custom-select">
+        <ion-select placeholder="Select Category" interface="popover"
+                    [(ngModel)]="form.category" name="bsCategory"
+                    (ionChange)="onCategoryChange()">
+          <ion-select-option *ngFor="let c of categories" [value]="c.name">{{ c.name }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </div>
+
+    <div class="form-group">
+      <ion-label>Service:</ion-label>
+      <ion-item lines="none" class="custom-select">
+        <ion-select placeholder="Select Service" interface="popover"
+                    [(ngModel)]="form.service" name="bsService"
+                    [disabled]="!services.length"
+                    (ionChange)="onServiceChange()">
+          <ion-select-option *ngFor="let s of services" [value]="s.name">{{ s.name }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </div>
+
+    <div class="form-group">
+      <ion-label>Estimated Cost:</ion-label>
+      <ion-item lines="none" class="custom-input">
+        <ion-input [value]="form.estimatedCost ? 'PKR ' + form.estimatedCost : ''" placeholder="—" readonly></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="form-group">
+      <ion-label>Date:</ion-label>
+      <ion-item lines="none" class="custom-input">
+        <ion-input type="date" [(ngModel)]="form.date" name="bsDate"></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="form-group">
+      <ion-label>Time:</ion-label>
+      <ion-item lines="none" class="custom-input">
+        <ion-input type="time" [(ngModel)]="form.time" name="bsTime"></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="form-group">
+      <ion-label>Location:</ion-label>
+      <ion-item lines="none" class="custom-input">
+        <ion-input placeholder="Enter Your Address Here" [(ngModel)]="form.location" name="bsLocation"></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="form-group">
+      <ion-label>Additional Instructions:</ion-label>
+      <ion-item lines="none" class="custom-textarea">
+        <ion-textarea placeholder="Enter any special requests or details here..." rows="4"
+                      [(ngModel)]="form.additionalInstructions" name="bsInstructions"></ion-textarea>
+      </ion-item>
+    </div>
+
+    <p *ngIf="errorMsg" style="color: #b00; margin: 8px 16px;">{{ errorMsg }}</p>
+
+    <ion-button expand="block" class="submit-btn" [disabled]="submitting" (click)="confirmBooking()">
+      {{ submitting ? 'Submitting…' : 'Book Now' }}
+    </ion-button>
+  </div>
+</ion-content>

@@ -1,0 +1,32 @@
+<div class="dashboard-page">
+  <h2 class="section-title">Overview</h2>
+
+  <div *ngIf="loading" class="loading">Loading…</div>
+
+  <div *ngIf="!loading" class="stats-grid">
+    <div class="stat-card" *ngFor="let s of stats" [style.background]="s.color">
+      <div class="stat-icon">{{ s.icon }}</div>
+      <div class="stat-value">{{ s.value }}</div>
+      <div class="stat-label">{{ s.label }}</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Recent Bookings</h2>
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr><th>Service</th><th>Category</th><th>Status</th><th>Date</th><th>Cost</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="!recentBookings.length"><td colspan="5" class="empty">No bookings yet.</td></tr>
+        <tr *ngFor="let b of recentBookings">
+          <td>{{ b.service }}</td>
+          <td>{{ b.category }}</td>
+          <td><span class="pill" [attr.data-status]="b.status">{{ b.status }}</span></td>
+          <td>{{ b.date }}</td>
+          <td>PKR {{ b.estimatedCost }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

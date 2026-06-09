@@ -1,0 +1,22 @@
+<ion-content class="lang-page">
+  <div class="container">
+    <h2 class="title">Choose Your Language</h2>
+    <p class="subtitle">Select your preferred language to continue.</p>
+
+    <div class="lang-list">
+      <div
+        *ngFor="let lang of languages"
+        class="lang-item"
+        [class.selected]="selectedCode === lang.code"
+        (click)="select(lang.code)">
+        <div class="lang-info">
+          <p class="lang-name">{{ lang.name }}</p>
+          <p class="lang-native">{{ lang.native }}</p>
+        </div>
+        <div class="radio" [class.checked]="selectedCode === lang.code"></div>
+      </div>
+    </div>
+
+    <ion-button expand="full" class="primary-btn" (click)="next()">Continue</ion-button>
+  </div>
+</ion-content>
